@@ -195,7 +195,7 @@ function render(){
  const t=tabs.find(x=>x.id===st.tab)||tabs[0];st.tab=t.id;
  $('#tabs').innerHTML=tabs.map(x=>`<button role="tab" type="button" id="tab-${x.id}" aria-selected="${x.id===t.id}" data-tab="${x.id}">${esc(x.name)}</button>`).join('');
  $('#main').innerHTML=t.sets.map(f=>{const s=sets[f];if(!s)return'';
-  return `<section class="set" data-set="${esc(f)}"><div class="sethead"><h2>${esc(s.title)}</h2><button class="playall" type="button" data-all="${esc(f)}">整篇连续播放</button>${s.note?`<p>${esc(s.note)}</p>`:''}</div>${s.items.map((it,i)=>`<article class="item" id="${esc(f.replace('.json',''))}-${i}" data-set="${esc(f)}" data-i="${i}"><div class="ih"><div class="t" data-toggle><h3>${esc(it.title)}</h3>${it.sub?`<small>${esc(it.sub)}</small>`:''}${it.audio?'<small class="ai">AI 语音 · 锁屏可听</small>':''}</div><button class="pb" type="button" data-play aria-label="播放 ${esc(it.title)}"><svg viewBox="0 0 24 24">${playIco}</svg></button></div><div class="body">${(it.charts||[]).map(chart).join('')}${it.blocks.map(blk).join('')}</div></article>`).join('')}</section>`}).join('')+`<p class="tip">标着“AI 语音 · 锁屏可听”的段落是做好的音频，锁屏、开车连蓝牙都能接着播，锁屏界面上也能暂停和切下一段。其他段落用浏览器朗读，锁屏后会停。在 iPhone 上用 Safari 打开，点分享里的“添加到主屏幕”，就能像 App 一样一点就开。</p>`;
+  return `<section class="set" data-set="${esc(f)}"><div class="sethead"><h2>${esc(s.title)}</h2><button class="playall" type="button" data-all="${esc(f)}">整篇连续播放</button></div>${s.items.map((it,i)=>`<article class="item" id="${esc(f.replace('.json',''))}-${i}" data-set="${esc(f)}" data-i="${i}"><div class="ih"><div class="t" data-toggle><h3>${esc(it.title)}</h3>${it.sub?`<small>${esc(it.sub)}</small>`:''}</div><button class="pb" type="button" data-play aria-label="播放 ${esc(it.title)}"><svg viewBox="0 0 24 24">${playIco}</svg></button></div><div class="body">${(it.charts||[]).map(chart).join('')}${it.blocks.map(blk).join('')}</div></article>`).join('')}</section>`}).join('');
  if(cur){const el=itemEl(cur.set,cur.i);if(el){el.classList.add('on','open');mark()}}
 }
 const itemEl=(f,i)=>document.querySelector(`.item[data-set="${CSS.escape(f)}"][data-i="${i}"]`);
@@ -296,7 +296,7 @@ opts();
   const idx=await (await fetch('data/index.json')).json();tabs=idx.tabs;
   const files=uniq(tabs.flatMap(t=>t.sets));
   await Promise.all(files.map(async f=>{try{sets[f]=await (await fetch('data/'+f)).json()}catch(e){}}));
-  tabs.forEach(t=>t.sets=t.sets.filter(f=>sets[f]));
+  tabs.forEach(t=>t.sets=t.sets.filter(f=>sets[f]).sort((a,b)=>(sets[b].date||'').localeCompare(sets[a].date||'')));
   const h=location.hash.slice(1);if(tabs.find(t=>t.id===h))st.tab=h;
   render();ui();
   const p=st.pos;if(p&&sets[p.set]?.items[p.i]){$('#resume').style.display='inline-block';$('#resume').textContent='继续上次：'+sets[p.set].items[p.i].title}
