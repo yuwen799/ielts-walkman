@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雅思随身听</title>
+<meta name="claude:search" content="A personal IELTS listening page that reads speaking stories, speaking answers and writing model essays aloud with pre-made AI voice audio that keeps playing when the phone is locked, or with the browser voice. Pick a section, tap play or tap any sentence, change speed, and let it play through a whole article with the current sentence highlighted. Looks like a podcast player with a red header, tabs and a bottom player bar. Also called an IELTS audio notebook or study radio.">
+<meta name="theme-color" content="#d63b25">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1b1a19,#efebe6);--soft:light-dark(#5f5a55,#b3aca4);
+--line:light-dark(#e7e2dc,#2e2a26);--card:light-dark(#faf8f5,#1d1a17);
+--red:#d63b25;--redink:light-dark(#b8301c,#ff7a62);--mark:light-dark(#ffe27a,#6b5310);--markink:light-dark(#1b1a19,#fff6d6);
+--c1:#d63b25;--c2:#2f6fd6;--c3:#e0a100;--c4:#2a9d7c;--c5:#8b5cd6;--c6:#c2577a;--c7:#6b7b8c;--c8:#9a6b3f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(220px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,.s:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.scroll{overflow-x:auto}
+header{background:var(--red);color:#fff;padding:28px 18px 22px}
+header .in,main,.tabs .in{max-width:760px;margin:0 auto}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.5px}
+header p{margin:0;font-size:16px;opacity:.95;max-width:34em}
+.count{display:flex;align-items:baseline;gap:10px;margin-top:18px;flex-wrap:wrap}
+.count b{font-size:44px;line-height:1;font-family:Literata,Georgia,serif;font-weight:600}
+.count span{font-size:15px}
+#resume{margin-top:16px;background:#fff;color:#8f2412;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;display:none}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .in{display:flex;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:48px;font-size:16px;color:var(--soft)}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--red);font-weight:700}
+main{padding:8px 16px 0}
+.set{margin:22px 0 34px}
+.sethead{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.sethead h2{font-size:26px;line-height:1.15;margin:0}
+.sethead p{margin:6px 0 0;color:var(--soft);font-size:14px;flex-basis:100%}
+.playall{background:var(--red);color:#fff;border:0;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:600;white-space:nowrap}
+.item{border:1px solid var(--line);background:var(--card);border-radius:14px;margin:12px 0;overflow:hidden}
+.item.on{border-color:var(--red);box-shadow:0 0 0 1px var(--red)}
+.ih{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px}
+.ih .t{flex:1;cursor:pointer}
+.ih h3{margin:0;font-size:17px;line-height:1.3}
+.ih small{display:block;color:var(--soft);font-size:13px;margin-top:3px}
+.ih small.ai{color:var(--redink);font-weight:600}
+.pb{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;display:grid;place-items:center}
+.pb svg,.ctl svg{width:22px;height:22px;fill:currentColor}
+.body{display:none;padding:2px 16px 16px;border-top:1px solid var(--line)}
+.item.open .body{display:block}
+.blk h4{margin:16px 0 6px;font-size:13px;color:var(--redink);font-weight:700}
+.en{font-family:Literata,Georgia,serif;font-size:18px;line-height:1.65;margin:6px 0}
+.en.q{font-style:italic}
+.tag{display:inline-block;font-family:-apple-system,system-ui,sans-serif;font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.s{border-radius:4px;cursor:pointer;transition:background .15s}
+.s:hover{background:light-dark(#f1ece6,#2a2622)}
+.s.cur{background:var(--mark);color:var(--markink);box-shadow:0 0 0 3px var(--mark)}
+.zh{color:var(--soft);font-size:15px;margin:6px 0}
+.vocab{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.vocab .s{display:inline-block;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font-size:15px}
+.vocab .s i{font-style:normal;color:var(--soft);font-size:13px;margin-left:6px}
+table{border-collapse:collapse;font-size:14px;margin:8px 0;min-width:100%}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+th{background:light-dark(#f1ece6,#2a2622)}
+figure{margin:12px 0;padding:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px}
+figure h5{margin:0 0 6px;font-size:14px}
+figure svg{width:100%;height:auto;display:block}
+figure svg text{fill:var(--soft);font-size:11px;font-family:system-ui,sans-serif}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;margin:4px 0}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+figcaption{font-size:12px;color:var(--soft);margin-top:6px}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.08);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.player .in{max-width:760px;margin:0 auto}
+.top{display:flex;align-items:center;gap:8px}.top .chip{flex:none;min-height:36px;padding:4px 10px;font-size:13px}.opts[hidden]{display:none}
+.now{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--soft)}
+.now b{color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.ctl{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.ctl.main{width:54px;height:54px;background:var(--red);color:#fff;border:0}
+.ctl.main svg{width:26px;height:26px}
+.chips{display:flex;gap:4px;margin-left:auto}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 10px;min-height:40px;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center;font-size:14px}
+.opts select{font-size:16px;max-width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px;flex:1 1 170px}
+.hint{flex-basis:100%;margin:0;font-size:13px;color:var(--soft)}
+.tip{font-size:13px;color:var(--soft);margin:18px 0 0}
+.msg{font-size:13px;color:var(--redink);margin-top:6px;display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:700px){header{padding:40px 24px 30px}.en{font-size:19px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>雅思随身听</h1>
+<p>你的口语素材、口语真题答案和写作范文，打开就能听。点播放键从头读，点任意一句就从那句开始。</p>
+<div class="count" id="count"></div>
+<button id="resume" type="button"></button>
+</div></header>
+<nav class="tabs" aria-label="栏目"><div class="in" role="tablist" id="tabs"></div></nav>
+<main id="main"><p class="zh" id="loading">正在载入素材…</p></main>
+<div class="player" role="region" aria-label="播放器"><div class="in">
+<div class="top"><div class="now" id="now">选一段开始听</div><button class="chip" id="more" type="button" aria-expanded="false" aria-controls="opts">换声音</button></div>
+<div class="row">
+<button class="ctl" id="prev" type="button" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+<button class="ctl main" id="play" type="button" aria-label="播放"><svg viewBox="0 0 24 24" id="pi"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="ctl" id="next" type="button" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg></button>
+<div class="chips" role="group" aria-label="语速" id="rates"></div>
+</div>
+<div class="opts" id="opts" hidden>
+<select id="voice" aria-label="朗读声音"></select>
+<button class="chip" id="auto" type="button" aria-pressed="true">连续播放</button>
+<button class="chip" id="gap" type="button" aria-pressed="false">每句停 2 秒跟读</button>
+<button class="chip" id="try" type="button">试听</button>
+<p class="hint">AI 美音和英音最自然，锁屏也能播。还没做成音频的段落会用浏览器声音。iPhone 上可以下载更好听的声音：设置 &gt; 辅助功能 &gt; 朗读内容 &gt; 声音 &gt; 英语，选 Ava、Zoe 或 Serena 等，下载“高级”或“增强”版本，然后回来刷新这个页面。</p>
+</div>
+<div class="msg" id="msg"></div>
+<audio id="aud" preload="none" playsinline></audio>
+</div></div>
+<script>
+"use strict";
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='ielts-radio-v1';
+let st={tab:'stories',rate:1,voice:'',ai:'heart',auto:true,gap:false,pos:null};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const synth=window.speechSynthesis;
+let tabs=[],sets={},cur=null,playing=false,token=0,timer=0,lock=null,keep=null,gapPause=false,lastSave=0;
+const aud=$('#aud');const AIV={heart:'AI 美音 Heart',emma:'AI 英音 Emma'};
+const track=()=>cur&&st.ai?sets[cur.set].items[cur.i].audio?.[st.ai]:null;
+const RATES=[0.8,1,1.2];
+
+// exam countdown, local date
+{const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),ex=new Date(2026,11,24);
+const n=Math.round((ex-d0)/864e5);
+$('#count').innerHTML=n>0?`<b>${n}</b><span>天后考试（12 月 24 日，Oxford International）</span>`:n===0?`<b>今天</b><span>考试加油</span>`:'';}
+
+// sentences
+const split=t=>t.replace(/([.!?…]["”’)]*)\s+(?=["“‘(]?[A-Z0-9])/g,'$1\u0001').split('\u0001').filter(x=>x.trim());
+const sent=(t,extra='')=>split(t).map(x=>`<span class="s" tabindex="0" data-t="${esc(x)}">${esc(x)}</span>`).join(' ');
+
+// charts
+const COL=i=>`var(--c${i%8+1})`;
+const uniq=a=>[...new Set(a)];
+const fmt=v=>v==null?'–':v>=1000?v.toLocaleString('en-US'):String(v);
+function nice(m){const p=10**Math.floor(Math.log10(m||1));return Math.ceil(m/p/ (m/p>5?1:.5))*p*(m/p>5?1:.5)}
+function legend(ss,off=0){return `<div class="leg">${ss.map((s,i)=>`<span><i style="background:${COL(i+off)}"></i>${esc(s)}</span>`).join('')}</div>`}
+function numtable(c,xs,ss){const v=(x,s)=>c.data.find(r=>r[c.x]===x&&r[c.s]===s)?.[c.y];
+return `<div class="scroll"><table><thead><tr><th></th>${xs.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${ss.map(s=>`<tr><td>${esc(s)}</td>${xs.map(x=>`<td>${esc(fmt(v(x,s)))}${c.unit&&v(x,s)!=null?c.unit:''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function chart(c){
+ const xs=uniq(c.data.map(r=>r[c.x])),ss=uniq(c.data.map(r=>r[c.s])),W=360,H=210,L=44,R=10,T=10,B=24;
+ let svg='';
+ if(c.type==='pie'){
+  const cw=W/xs.length;svg=xs.map((x,k)=>{let a=-Math.PI/2;const cx=cw*k+cw/2,cy=92,r=78;
+   return c.data.filter(d=>d[c.x]===x).map(d=>{const s=ss.indexOf(d[c.s]),b=a+d[c.y]/100*2*Math.PI,lg=b-a>Math.PI?1:0;
+    const p=`M${cx} ${cy}L${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}A${r} ${r} 0 ${lg} 1 ${cx+r*Math.cos(b)} ${cy+r*Math.sin(b)}Z`;a=b;
+    return `<path d="${p}" fill="${COL(s)}" stroke="var(--bg)" stroke-width="1"><title>${esc(x+' '+d[c.s]+': '+d[c.y]+'%')}</title></path>`}).join('')+`<text x="${cx}" y="${cy+r+18}" text-anchor="middle" style="font-weight:700;fill:var(--ink)">${esc(x)}</text>`}).join('');
+  const rows=ss.map((s,i)=>`<span><i style="background:${COL(i)}"></i>${esc(s)}：${xs.map(x=>c.data.find(d=>d[c.x]===x&&d[c.s]===s)[c.y]+'%').join(' → ')}</span>`).join('');
+  return `<figure><h5>${esc(c.title)}</h5><svg viewBox="0 0 ${W} 200" role="img" aria-label="${esc(c.title)}">${svg}</svg><div class="leg">${rows}</div></figure>`;
+ }
+ const vals=c.data.map(d=>d[c.y]).filter(v=>v!=null),lo=c.min??0,hi=c.max??nice(Math.max(...vals)),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),pw=W-L-R;
+ const ticks=[0,1,2,3,4].map(i=>lo+(hi-lo)*i/4);
+ svg+=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-5}" y="${y(t)+4}" text-anchor="end">${esc(fmt(Math.round(t*10)/10))}${c.unit||''}</text>`).join('');
+ if(c.type==='bar'){const band=pw/xs.length,bw=band*.8/ss.length;
+  svg+=xs.map((x,i)=>`<text x="${L+band*i+band/2}" y="${H-6}" text-anchor="middle">${esc(x)}</text>`+ss.map((s,j)=>{const d=c.data.find(r=>r[c.x]===x&&r[c.s]===s);if(!d||d[c.y]==null)return'';const bx=L+band*i+band*.1+bw*j;
+   return `<rect x="${bx}" y="${y(d[c.y])}" width="${bw-1}" height="${y(lo)-y(d[c.y])}" fill="${COL(j+(c.color?c.color-1:0))}"><title>${esc(s+', '+x+': '+fmt(d[c.y])+(c.unit||''))}</title></rect>`+(ss.length<=2?`<text x="${bx+bw/2}" y="${y(d[c.y])-3}" text-anchor="middle" style="font-size:9px">${d[c.y]}</text>`:'')}).join('')).join('');
+ }else{const px=i=>L+pw*i/(xs.length-1);
+  svg+=xs.map((x,i)=>(xs.length<=7||i%2===0)?`<text x="${px(i)}" y="${H-6}" text-anchor="middle">${esc(x)}</text>`:'').join('');
+  if(c.ref!=null)svg+=`<line x1="${L}" x2="${W-R}" y1="${y(c.ref)}" y2="${y(c.ref)}" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="${W-R}" y="${y(c.ref)-4}" text-anchor="end" style="fill:var(--ink)">target ${c.ref}${c.unit||''}</text>`;
+  svg+=ss.map((s,j)=>{const col=COL(j+(c.color?c.color-1:0)),pts=xs.map((x,i)=>{const d=c.data.find(r=>r[c.x]===x&&r[c.s]===s);return d&&d[c.y]!=null?[px(i),y(d[c.y]),d[c.y],x]:null}).filter(Boolean);
+   return `<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${pts.map(p=>p[0]+','+p[1]).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${col}"><title>${esc(s+' '+p[3]+': '+fmt(p[2])+(c.unit||''))}</title></circle>`).join('')}).join('');
+ }
+ return `<figure><h5>${esc(c.title)}</h5>${legend(ss,c.color?c.color-1:0)}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${svg}</svg>${numtable(c,xs,ss)}${c.note?`<figcaption>${esc(c.note)}</figcaption>`:''}</figure>`;
+}
+
+// render
+function line(l){
+ if(l.table)return `<div class="scroll"><table>${l.table.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`;
+ if(l.en)return `<p class="en${l.q?' q':''}">${l.tag?`<span class="tag">${esc(l.tag)}</span>`:''}${sent(l.en)}</p>`;
+ if(l.zh)return `<p class="zh">${esc(l.zh)}</p>`;
+ return '';
+}
+function blk(b){
+ const v=b.lines.filter(l=>l.v),o=b.lines.filter(l=>!l.v);
+ return `<div class="blk">${b.h?`<h4>${esc(b.h)}</h4>`:''}${o.map(line).join('')}${v.length?`<div class="vocab">${v.map(l=>`<span class="s" tabindex="0" data-t="${esc(l.v)}">${esc(l.v)}${l.zh?`<i>${esc(l.zh)}</i>`:''}</span>`).join('')}</div>`:''}</div>`;
+}
+const playIco='<path d="M8 5v14l11-7z"/>',pauseIco='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';
+function render(){
+ const t=tabs.find(x=>x.id===st.tab)||tabs[0];st.tab=t.id;
+ $('#tabs').innerHTML=tabs.map(x=>`<button role="tab" type="button" id="tab-${x.id}" aria-selected="${x.id===t.id}" data-tab="${x.id}">${esc(x.name)}</button>`).join('');
+ $('#main').innerHTML=t.sets.map(f=>{const s=sets[f];if(!s)return'';
+  return `<section class="set" data-set="${esc(f)}"><div class="sethead"><h2>${esc(s.title)}</h2><button class="playall" type="button" data-all="${esc(f)}">整篇连续播放</button>${s.note?`<p>${esc(s.note)}</p>`:''}</div>${s.items.map((it,i)=>`<article class="item" id="${esc(f.replace('.json',''))}-${i}" data-set="${esc(f)}" data-i="${i}"><div class="ih"><div class="t" data-toggle><h3>${esc(it.title)}</h3>${it.sub?`<small>${esc(it.sub)}</small>`:''}${it.audio?'<small class="ai">AI 语音 · 锁屏可听</small>':''}</div><button class="pb" type="button" data-play aria-label="播放 ${esc(it.title)}"><svg viewBox="0 0 24 24">${playIco}</svg></button></div><div class="body">${(it.charts||[]).map(chart).join('')}${it.blocks.map(blk).join('')}</div></article>`).join('')}</section>`}).join('')+`<p class="tip">标着“AI 语音 · 锁屏可听”的段落是做好的音频，锁屏、开车连蓝牙都能接着播，锁屏界面上也能暂停和切下一段。其他段落用浏览器朗读，锁屏后会停。在 iPhone 上用 Safari 打开，点分享里的“添加到主屏幕”，就能像 App 一样一点就开。</p>`;
+ if(cur){const el=itemEl(cur.set,cur.i);if(el){el.classList.add('on','open');mark()}}
+}
+const itemEl=(f,i)=>document.querySelector(`.item[data-set="${CSS.escape(f)}"][data-i="${i}"]`);
+const spans=()=>cur?[...itemEl(cur.set,cur.i)?.querySelectorAll('.s')||[]]:[];
+function mark(){document.querySelectorAll('.s.cur').forEach(e=>e.classList.remove('cur'));const sp=spans()[cur?.k];if(sp){sp.classList.add('cur');const r=sp.getBoundingClientRect();if(r.top<110||r.bottom>innerHeight-170)sp.scrollIntoView({block:'center',behavior:'smooth'})}}
+function ui(){
+ $('#pi').innerHTML=playing?pauseIco:playIco;$('#play').setAttribute('aria-label',playing?'暂停':'播放');
+ document.querySelectorAll('.pb').forEach(b=>{const a=b.closest('.item'),on=cur&&a.dataset.set===cur.set&&+a.dataset.i===cur.i&&playing;b.querySelector('svg').innerHTML=on?pauseIco:playIco});
+ if(cur){const s=sets[cur.set],it=s.items[cur.i];$('#now').innerHTML=`<b>${esc(it.title)}</b> · ${esc(s.title)}`}
+}
+function voices(){return synth?synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang)):[]}
+const BAD=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley|Novelty/i;
+function score(v){let n=0;const m=v.name;
+ if(BAD.test(m))n-=100;
+ if(/Premium|Enhanced|高级|增强|Neural|Natural/i.test(m))n+=60;
+ if(/Siri/i.test(m))n+=50;
+ if(/Online/i.test(m))n+=40;
+ if(/^Google/i.test(m))n+=30;
+ if(/Samantha|Ava|Zoe|Serena|Daniel|Karen|Moira|Tessa|Allison|Susan|Kate|Libby|Sonia|Ryan|Jenny|Aria|Guy|Nathan|Evan/i.test(m))n+=20;
+ if(v.localService===false)n+=5;
+ if(/en[-_](GB|US)/i.test(v.lang))n+=3;
+ return n}
+const ranked=()=>voices().sort((a,b)=>score(b)-score(a)||a.name.localeCompare(b.name));
+function pickVoice(){const vs=ranked();return vs.find(v=>v.name===st.voice)||vs[0]}
+function fillVoices(){const vs=ranked(),sel=$('#voice');
+ const ai=Object.entries(AIV).map(([k,n])=>`<option value="ai:${k}"${st.ai===k?' selected':''}>★ ${n}（可锁屏）</option>`).join('');
+ if(!vs.length){sel.innerHTML=ai+'<option value="">浏览器默认英语声音</option>';return}
+ const p=pickVoice();sel.innerHTML=ai+vs.map(v=>`<option value="${esc(v.name)}"${!st.ai&&p&&v.name===p.name?' selected':''}>${!st.ai&&p&&v.name===p.name?'':''}浏览器 · ${/GB/i.test(v.lang)?'英音':/US/i.test(v.lang)?'美音':esc(v.lang)} · ${esc(v.name)}${BAD.test(v.name)?'（不推荐）':''}</option>`).join('')}
+function msg(t){const m=$('#msg');m.textContent=t||'';m.style.display=t?'block':'none'}
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');if(!on&&lock){lock.release();lock=null}}catch(e){lock=null}}
+function speak(){
+ clearTimeout(timer);const my=++token,sp=spans();
+ if(!cur)return;
+ if(cur.k>=sp.length){return advance()}
+ mark();st.pos={...cur};save();
+ const tr=track();if(tr)return playAudio(tr);
+ aud.pause();
+ if(!synth){msg('这个浏览器不支持朗读，换 Safari 或 Chrome 试试。');stop();return}
+ const u=new SpeechSynthesisUtterance(sp[cur.k].dataset.t);keep=u;
+ const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';
+ u.rate=st.rate;
+ u.onend=()=>{if(my!==token||!playing)return;cur.k++;timer=setTimeout(speak,st.gap?2000:120)};
+ u.onerror=e=>{if(my!==token||e.error==='interrupted'||e.error==='canceled')return;msg('朗读出错了（'+e.error+'），点一下播放再试。');stop()};
+ synth.speak(u);
+}
+function advance(){const s=sets[cur.set];
+ if(st.auto&&cur.i+1<s.items.length){open(cur.set,cur.i+1,0);speak()}else stop(true)}
+function open(f,i,k){const old=cur&&itemEl(cur.set,cur.i);old&&old.classList.remove('on');cur={set:f,i,k};const el=itemEl(f,i);if(el){el.classList.add('on','open')}ui()}
+function meta(){if(!('mediaSession' in navigator)||!cur)return;const s=sets[cur.set],it=s.items[cur.i];try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'雅思随身听',album:s.title})}catch(e){}}
+function playAudio(tr){
+ const t=tr.t[cur.k]||0,my=token,go=()=>{if(my!==token)return;try{aud.currentTime=t}catch(e){}aud.playbackRate=st.rate;aud.play().then(()=>{try{navigator.mediaSession.playbackState='playing'}catch(e){}}).catch(e=>{msg('音频没能播放，点一下播放键再试。');stop()})};
+ meta();
+ if(aud.dataset.src!==tr.src){aud.dataset.src=tr.src;aud.src=tr.src;aud.load();aud.addEventListener('loadedmetadata',go,{once:true})}else go();
+}
+aud.addEventListener('timeupdate',()=>{const tr=track();if(!tr||!playing||gapPause)return;const c=aud.currentTime+0.05;let k=0;for(let j=0;j<tr.t.length;j++)if(tr.t[j]<=c)k=j;
+ if(k!==cur.k){if(st.gap&&k===cur.k+1){gapPause=true;aud.pause();cur.k=k;mark();clearTimeout(timer);timer=setTimeout(()=>{gapPause=false;if(playing)aud.play().catch(()=>{})},2000);return}
+  cur.k=k;mark();if(Date.now()-lastSave>3000){lastSave=Date.now();st.pos={...cur};save()}}});
+aud.addEventListener('ended',()=>{if(!playing||!track())return;cur.k=0;advance()});
+aud.addEventListener('pause',()=>{if(playing&&!gapPause&&track()&&!aud.ended){playing=false;ui();try{navigator.mediaSession.playbackState='paused'}catch(e){}}});
+aud.addEventListener('play',()=>{if(!playing&&track()){playing=true;ui()}});
+if('mediaSession' in navigator){const ms=navigator.mediaSession,h=(a,f)=>{try{ms.setActionHandler(a,f)}catch(e){}};
+ h('play',()=>{if(cur)start()});h('pause',()=>stop());h('nexttrack',()=>$('#next').click());h('previoustrack',()=>$('#prev').click())}
+function start(){playing=true;gapPause=false;msg('');synth&&synth.cancel();if(!track())wake(true);ui();speak()}
+function stop(done){playing=false;gapPause=false;token++;clearTimeout(timer);synth&&synth.cancel();aud.pause();wake(false);if(done&&cur){cur.k=0}ui()}
+function toTab(id){if(!tabs.find(t=>t.id===id))return;st.tab=id;save();render();ui();if(location.hash.slice(1)!==id)history.replaceState(null,'','#'+id)}
+
+// events
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){toTab(tb.dataset.tab);if(scrollY>$('header').offsetHeight)scrollTo({top:$('header').offsetHeight});return}
+ const s=e.target.closest('.s');if(s){const a=s.closest('.item'),k=[...a.querySelectorAll('.s')].indexOf(s);open(a.dataset.set,+a.dataset.i,k);start();return}
+ const pb=e.target.closest('[data-play]');if(pb){const a=pb.closest('.item'),f=a.dataset.set,i=+a.dataset.i;
+  if(cur&&cur.set===f&&cur.i===i){playing?stop():start()}else{open(f,i,0);start()}return}
+ const tg=e.target.closest('[data-toggle]');if(tg){tg.closest('.item').classList.toggle('open');return}
+ const all=e.target.closest('[data-all]');if(all){st.auto=true;save();opts();open(all.dataset.all,0,0);start();return}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('s')){e.preventDefault();e.target.click()}});
+$('#play').onclick=()=>{if(playing)return stop();if(!cur){const f=tabs.find(t=>t.id===st.tab).sets[0];open(f,0,0)}start()};
+$('#prev').onclick=()=>{if(!cur)return;if(cur.k>2||cur.i===0)cur.k=0;else open(cur.set,cur.i-1,0);playing?start():mark()};
+$('#next').onclick=()=>{if(!cur)return;const s=sets[cur.set];if(cur.i+1<s.items.length){open(cur.set,cur.i+1,0);playing?start():mark()}};
+function opts(){
+ $('#rates').innerHTML=RATES.map(r=>`<button class="chip" type="button" data-rate="${r}" aria-pressed="${st.rate===r}">${r}×</button>`).join('');
+ $('#auto').setAttribute('aria-pressed',st.auto);$('#gap').setAttribute('aria-pressed',st.gap);
+}
+$('#rates').onclick=e=>{const b=e.target.closest('[data-rate]');if(!b)return;st.rate=+b.dataset.rate;save();opts();if(playing)start()};
+$('#more').onclick=()=>{const o=$('#opts'),h=!o.hidden;o.hidden=h;$('#more').setAttribute('aria-expanded',!h)};
+$('#auto').onclick=()=>{st.auto=!st.auto;save();opts()};
+$('#gap').onclick=()=>{st.gap=!st.gap;save();opts()};
+$('#try').onclick=()=>{stop();if(st.ai){aud.dataset.src='';aud.src='audio/stories-0-'+st.ai+'.mp3';aud.playbackRate=st.rate;aud.play().catch(()=>{});return}if(!synth)return;const u=new SpeechSynthesisUtterance('Hi, this is how I sound. A quiet place I really like to go is the waterfront near my home.');keep=u;const v=pickVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=st.rate;synth.speak(u)};
+$('#voice').onchange=e=>{const v=e.target.value;if(v.startsWith('ai:'))st.ai=v.slice(3);else{st.ai='';st.voice=v}save();if(playing)start()};
+if(synth){fillVoices();synth.addEventListener?.('voiceschanged',fillVoices);setTimeout(fillVoices,800)}else msg('这个浏览器不支持朗读，换 Safari 或 Chrome 试试。');
+addEventListener('hashchange',()=>toTab(location.hash.slice(1)));
+$('#resume').onclick=()=>{const p=st.pos;const t=tabs.find(t=>t.sets.includes(p.set));toTab(t.id);open(p.set,p.i,p.k);start()};
+opts();
+
+// load
+(async()=>{
+ try{
+  const idx=await (await fetch('data/index.json')).json();tabs=idx.tabs;
+  const files=uniq(tabs.flatMap(t=>t.sets));
+  await Promise.all(files.map(async f=>{try{sets[f]=await (await fetch('data/'+f)).json()}catch(e){}}));
+  tabs.forEach(t=>t.sets=t.sets.filter(f=>sets[f]));
+  const h=location.hash.slice(1);if(tabs.find(t=>t.id===h))st.tab=h;
+  render();ui();
+  const p=st.pos;if(p&&sets[p.set]?.items[p.i]){$('#resume').style.display='inline-block';$('#resume').textContent='继续上次：'+sets[p.set].items[p.i].title}
+ }catch(e){$('#main').innerHTML='<p class="zh">素材没载入成功，刷新一下页面试试。</p>'}
+})();
+addEventListener('claude:export',e=>{const rows=[];for(const t of tabs)for(const f of t.sets)for(const it of sets[f].items)rows.push({栏目:t.name,篇:sets[f].title,题目:it.title,英文:it.blocks.flatMap(b=>b.lines.map(l=>l.en||l.v||'')).filter(Boolean).join(' ')});e.detail?.setRows?.('#main',rows)});
+}
+</script>
+</body>
+</html>
