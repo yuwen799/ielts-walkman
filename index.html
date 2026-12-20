@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>雅思随身听</title>
-<meta name="claude:search" content="A personal IELTS listening page that reads speaking stories, speaking answers and writing model essays aloud with pre-made AI voice audio that keeps playing when the phone is locked, or with the browser voice. Pick a section, tap play or tap any sentence, change speed, and let it play through a whole article with the current sentence highlighted. Looks like a podcast player with a red header, tabs and a bottom player bar. Also called an IELTS audio notebook or study radio.">
+<title>IELTS-Walkman</title>
+<meta name="claude:search" content="A personal IELTS listening page called IELTS-Walkman that reads speaking stories, speaking answers and writing model essays aloud with pre-made AI voice audio that keeps playing when the phone is locked, or with the browser voice. Pick a section, tap play or tap any sentence, change speed, and let it play through a whole article with the current sentence highlighted. Looks like a podcast player with a red header, tabs and a bottom player bar. Also called an IELTS audio notebook or study radio.">
 <meta name="theme-color" content="#d63b25">
+<meta name="apple-mobile-web-app-title" content="IELTS-Walkman">
+<meta name="application-name" content="IELTS-Walkman">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
@@ -24,11 +27,8 @@ button:focus-visible,select:focus-visible,.s:focus-visible{outline:3px solid var
 .scroll{overflow-x:auto}
 header{background:var(--red);color:#fff;padding:28px 18px 22px}
 header .in,main,.tabs .in{max-width:760px;margin:0 auto}
-h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0 0 10px;letter-spacing:-.5px}
+h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:0;letter-spacing:-.5px}
 header p{margin:0;font-size:16px;opacity:.95;max-width:34em}
-.count{display:flex;align-items:baseline;gap:10px;margin-top:18px;flex-wrap:wrap}
-.count b{font-size:44px;line-height:1;font-family:Literata,Georgia,serif;font-weight:600}
-.count span{font-size:15px}
 #resume{margin-top:16px;background:#fff;color:#8f2412;border:0;border-radius:999px;padding:10px 16px;min-height:44px;font-weight:600;display:none}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .tabs .in{display:flex;overflow-x:auto;scrollbar-width:none}
@@ -96,9 +96,7 @@ figcaption{font-size:12px;color:var(--soft);margin-top:6px}
 </head>
 <body>
 <header><div class="in">
-<h1>雅思随身听</h1>
-<p>你的口语素材、口语真题答案和写作范文，打开就能听。点播放键从头读，点任意一句就从那句开始。</p>
-<div class="count" id="count"></div>
+<h1>IELTS-Walkman</h1>
 <button id="resume" type="button"></button>
 </div></header>
 <nav class="tabs" aria-label="栏目"><div class="in" role="tablist" id="tabs"></div></nav>
@@ -136,10 +134,6 @@ const aud=$('#aud');const AIV={heart:'AI 美音 Heart',emma:'AI 英音 Emma'};
 const track=()=>cur&&st.ai?sets[cur.set].items[cur.i].audio?.[st.ai]:null;
 const RATES=[0.8,1,1.2];
 
-// exam countdown, local date
-{const t=new Date(),d0=new Date(t.getFullYear(),t.getMonth(),t.getDate()),ex=new Date(2026,11,24);
-const n=Math.round((ex-d0)/864e5);
-$('#count').innerHTML=n>0?`<b>${n}</b><span>天后考试（12 月 24 日，Oxford International）</span>`:n===0?`<b>今天</b><span>考试加油</span>`:'';}
 
 // sentences
 const split=t=>t.replace(/([.!?…]["”’)]*)\s+(?=["“‘(]?[A-Z0-9])/g,'$1\u0001').split('\u0001').filter(x=>x.trim());
@@ -244,7 +238,7 @@ function speak(){
 function advance(){const s=sets[cur.set];
  if(st.auto&&cur.i+1<s.items.length){open(cur.set,cur.i+1,0);speak()}else stop(true)}
 function open(f,i,k){const old=cur&&itemEl(cur.set,cur.i);old&&old.classList.remove('on');cur={set:f,i,k};const el=itemEl(f,i);if(el){el.classList.add('on','open')}ui()}
-function meta(){if(!('mediaSession' in navigator)||!cur)return;const s=sets[cur.set],it=s.items[cur.i];try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'雅思随身听',album:s.title})}catch(e){}}
+function meta(){if(!('mediaSession' in navigator)||!cur)return;const s=sets[cur.set],it=s.items[cur.i];try{navigator.mediaSession.metadata=new MediaMetadata({title:it.title,artist:'IELTS-Walkman',album:s.title})}catch(e){}}
 function playAudio(tr){
  const t=tr.t[cur.k]||0,my=token,go=()=>{if(my!==token)return;try{aud.currentTime=t}catch(e){}aud.playbackRate=st.rate;aud.play().then(()=>{try{navigator.mediaSession.playbackState='playing'}catch(e){}}).catch(e=>{msg('音频没能播放，点一下播放键再试。');stop()})};
  meta();
