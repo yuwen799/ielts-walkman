@@ -313,7 +313,8 @@ $('#wave').innerHTML=Array.from({length:30},(_,i)=>`<i style="--h:${[8,18,10,24,
   const idx=await (await fetch('data/index.json')).json();tabs=idx.tabs;
   const files=uniq(tabs.flatMap(t=>t.sets));
   await Promise.all(files.map(async f=>{try{sets[f]=await (await fetch('data/'+f)).json()}catch(e){}}));
-  tabs.forEach(t=>t.sets=t.sets.filter(f=>sets[f]).sort((a,b)=>(sets[b].date||'').localeCompare(sets[a].date||'')));
+  const dk=f=>{const m=f.match(/(\d{2})(\d{2})\.json$/);return sets[f].date||(m?'2026-'+m[1]+'-'+m[2]:'')};
+  tabs.forEach(t=>t.sets=t.sets.filter(f=>sets[f]).sort((a,b)=>dk(b).localeCompare(dk(a))));
   const h=location.hash.slice(1);if(tabs.find(t=>t.id===h))st.tab=h;
   render();ui();
   const p=st.pos;if(p&&sets[p.set]?.items[p.i]){$('#resume').style.display='inline-block';$('#resume').textContent='继续上次：'+sets[p.set].items[p.i].title}
