@@ -1,0 +1,684 @@
+{
+ "title": "12月23日 大作文",
+ "items": [
+  {
+   "title": "1. 贫富差距小的社会更幸福",
+   "sub": "2026 年 12 月 21 日（考生回忆）",
+   "charts": [],
+   "blocks": [
+    {
+     "h": "题目",
+     "lines": [
+      {
+       "en": "A happy society is one in which the income gap between the richest and the poorest people is small. To what extent do you agree or disagree?",
+       "q": 1
+      },
+      {
+       "zh": "题型：同意或不同意"
+      },
+      {
+       "zh": "立场：完全同意：贫富差距小，大家更公平、更信任彼此，社会更稳定，所以更幸福。"
+      }
+     ]
+    },
+    {
+     "h": "开头段（40 到 50 词）",
+     "lines": [
+      {
+       "en": "Some people believe that a society is happier when there is only a small difference between the incomes of the rich and the poor."
+      },
+      {
+       "en": "I completely agree with this view, because a small income gap makes people feel treated fairly and makes society safer and more stable."
+      }
+     ]
+    },
+    {
+     "h": "主体段 1：差距小，人们觉得公平，压力小（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Firstly, when the income gap is small, most people feel that they are treated fairly, and this makes them happier.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：差距大时，普通人会一直拿自己和富人比，觉得努力也没用，心里不满、焦虑；差距小时，大部分人生活水平差不多，有安全感，也更愿意努力。"
+      },
+      {
+       "en": "In countries such as Denmark and Norway, where the difference between high and low salaries is relatively small, people often say they feel secure and satisfied with their lives, and these countries are usually near the top of world happiness reports.",
+       "tag": "例子"
+      },
+      {
+       "en": "Therefore, a fair distribution of income can directly improve people’s well-being.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "主体段 2：差距小，社会更安全稳定（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Secondly, a small income gap helps to reduce crime and social conflict.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：很穷的人看不到希望，容易走上犯罪的路；贫富对立严重会引起抗议和冲突。差距小，大家都能负担教育、医疗和住房，邻里之间也更信任。"
+      },
+      {
+       "en": "In cities where some people live in large houses while others live in poor areas nearby, crime such as theft is often higher, and wealthy families feel they need high walls and security guards. When most families have a decent income, people can walk safely at night and trust their neighbours.",
+       "tag": "例子"
+      },
+      {
+       "en": "As a result, everyone, including the rich, can enjoy a safer and more peaceful life.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "结尾段（30 到 40 词）",
+     "lines": [
+      {
+       "en": "In conclusion, I completely agree that a society with a small gap between the rich and the poor is happier, because people feel treated fairly and they can live in a safer and more stable community."
+      }
+     ]
+    },
+    {
+     "h": "常用搭配",
+     "lines": [
+      {
+       "v": "the income gap / the gap between the rich and the poor",
+       "zh": "贫富差距"
+      },
+      {
+       "v": "be treated fairly",
+       "zh": "被公平对待"
+      },
+      {
+       "v": "feel secure",
+       "zh": "有安全感"
+      },
+      {
+       "v": "reduce crime",
+       "zh": "减少犯罪"
+      },
+      {
+       "v": "social conflict",
+       "zh": "社会矛盾"
+      },
+      {
+       "v": "afford education and healthcare",
+       "zh": "负担得起教育和医疗"
+      }
+     ]
+    }
+   ],
+   "audio": {
+    "heart": {
+     "src": "audio/t2-1223-0-heart.mp3",
+     "t": [
+      0.0,
+      6.38,
+      9.05,
+      16.35,
+      24.82,
+      31.5,
+      46.71,
+      52.22,
+      57.17,
+      69.65,
+      75.52,
+      81.09,
+      92.85,
+      96.15,
+      97.76,
+      99.27,
+      100.77,
+      102.39
+     ]
+    }
+   }
+  },
+  {
+   "title": "2. 政府只资助理科研究生",
+   "sub": "2026 年 12 月 20 日（考生回忆）",
+   "charts": [],
+   "blocks": [
+    {
+     "h": "题目",
+     "lines": [
+      {
+       "en": "Some people think that the government should only pay for postgraduate research in science subjects, and should not fund research in less useful subjects. To what extent do you agree or disagree?",
+       "q": 1
+      },
+      {
+       "zh": "题型：同意或不同意"
+      },
+      {
+       "zh": "立场：完全反对：文科、社科研究一样有用，社会需要各种知识。"
+      }
+     ]
+    },
+    {
+     "h": "开头段（40 到 50 词）",
+     "lines": [
+      {
+       "en": "Some people argue that governments should spend money only on postgraduate research in science and should stop funding other subjects."
+      },
+      {
+       "en": "I completely disagree with this idea, because research in subjects such as history, economics and psychology also brings important benefits to society."
+      }
+     ]
+    },
+    {
+     "h": "主体段 1：非理科研究同样解决实际问题（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Firstly, research in non-science subjects helps to solve many real problems in society.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：社会问题不只靠技术解决。经济学研究帮政府制定政策，心理学研究帮学校和医院处理压力和心理问题，教育学研究改进教学方法。这些都是“有用”的。"
+      },
+      {
+       "en": "For example, psychology research has helped schools and companies understand stress and mental health, and many workplaces now offer counselling services because of it. Research in economics also helps governments decide how to deal with problems such as high house prices.",
+       "tag": "例子"
+      },
+      {
+       "en": "Therefore, these subjects are not “less useful” at all.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "主体段 2：科技发展也需要其他学科（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Secondly, science and technology cannot develop well without knowledge from other subjects.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：新技术要被人接受、用对，需要懂人的研究。只看技术，可能做出没人会用或者有伦理问题的产品。很多新领域本来就是理科和文科合在一起的。"
+      },
+      {
+       "en": "For instance, when companies design new apps or AI tools, they need research about how people think and behave, otherwise the products may be difficult to use or may treat some users unfairly. Many useful products today come from teams that combine engineers with designers and social scientists.",
+       "tag": "例子"
+      },
+      {
+       "en": "This shows that cutting funding for other subjects would also slow down progress in science.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "结尾段（30 到 40 词）",
+     "lines": [
+      {
+       "en": "In conclusion, I completely disagree that governments should fund only science research, because other subjects also solve real social problems and are necessary for science and technology to be used well."
+      }
+     ]
+    },
+    {
+     "h": "常用搭配",
+     "lines": [
+      {
+       "v": "fund research",
+       "zh": "资助研究"
+      },
+      {
+       "v": "postgraduate research",
+       "zh": "研究生阶段的研究"
+      },
+      {
+       "v": "solve real problems",
+       "zh": "解决实际问题"
+      },
+      {
+       "v": "make policies",
+       "zh": "制定政策"
+      },
+      {
+       "v": "mental health",
+       "zh": "心理健康"
+      },
+      {
+       "v": "slow down progress",
+       "zh": "拖慢进步"
+      }
+     ]
+    }
+   ],
+   "audio": {
+    "heart": {
+     "src": "audio/t2-1223-1-heart.mp3",
+     "t": [
+      0.0,
+      9.18,
+      11.84,
+      19.95,
+      30.45,
+      36.62,
+      47.54,
+      54.54,
+      58.02,
+      64.17,
+      76.78,
+      83.93,
+      89.62,
+      102.81,
+      104.28,
+      106.18,
+      108.04,
+      109.52,
+      110.93
+     ]
+    }
+   }
+  },
+  {
+   "title": "3. 保护野生动物花的钱和精力太多",
+   "sub": "2026 年 12 月 14 日（考生回忆）",
+   "charts": [],
+   "blocks": [
+    {
+     "h": "题目",
+     "lines": [
+      {
+       "en": "Too much attention and too many resources are given to the protection of wild animals and birds. To what extent do you agree or disagree?",
+       "q": 1
+      },
+      {
+       "zh": "题型：同意或不同意"
+      },
+      {
+       "zh": "立场：完全反对：保护野生动物也是在保护人类自己，而且现在投入的并不算多。"
+      }
+     ]
+    },
+    {
+     "h": "开头段（40 到 50 词）",
+     "lines": [
+      {
+       "en": "Some people think that governments and organisations spend too much money and attention on protecting wild animals and birds."
+      },
+      {
+       "en": "I completely disagree with this opinion, because protecting wildlife also protects people, and many species are still in danger even with the current efforts."
+      }
+     ]
+    },
+    {
+     "h": "主体段 1：保护动物就是保护人类需要的自然环境（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Firstly, protecting wild animals is also a way of protecting the natural environment that humans depend on.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：动物是生态系统的一部分，一种动物消失会影响整条食物链。人类的粮食、干净的水和空气都离不开健康的生态系统。"
+      },
+      {
+       "en": "For example, bees and many birds help plants to grow by carrying pollen, and without them farmers would produce much less fruit and vegetables. In some areas, when wolves or other predators disappeared, the number of deer grew too fast and damaged forests and farmland.",
+       "tag": "例子"
+      },
+      {
+       "en": "Therefore, money spent on wildlife is also money spent on our own future.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "主体段 2：现在的投入其实还不够（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Secondly, the resources used for wildlife protection are actually quite small, and many species are still disappearing.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：和军费、修路等比，保护动物的钱很少。很多动物的数量还在下降，说明现在的努力是不够的，而不是太多。"
+      },
+      {
+       "en": "For instance, animals such as elephants and tigers are still killed by illegal hunters, and their homes are being cut down for farms and roads. In many countries, national parks do not have enough rangers to protect large areas of land.",
+       "tag": "例子"
+      },
+      {
+       "en": "This shows that we need more, not less, support for wildlife protection.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "结尾段（30 到 40 词）",
+     "lines": [
+      {
+       "en": "In conclusion, I completely disagree that too many resources are given to protecting wild animals and birds, because this protects the environment humans need, and the current support is still not enough."
+      }
+     ]
+    },
+    {
+     "h": "常用搭配",
+     "lines": [
+      {
+       "v": "protect wildlife",
+       "zh": "保护野生动物"
+      },
+      {
+       "v": "be in danger / endangered species",
+       "zh": "濒危 / 濒危物种"
+      },
+      {
+       "v": "the natural environment",
+       "zh": "自然环境"
+      },
+      {
+       "v": "the food chain",
+       "zh": "食物链"
+      },
+      {
+       "v": "illegal hunting",
+       "zh": "非法捕猎"
+      },
+      {
+       "v": "national parks",
+       "zh": "国家公园"
+      }
+     ]
+    }
+   ],
+   "audio": {
+    "heart": {
+     "src": "audio/t2-1223-2-heart.mp3",
+     "t": [
+      0.0,
+      6.04,
+      8.71,
+      17.05,
+      26.93,
+      34.12,
+      43.3,
+      51.3,
+      56.29,
+      63.91,
+      73.21,
+      79.13,
+      83.8,
+      96.32,
+      97.97,
+      101.06,
+      102.94,
+      104.48,
+      106.0
+     ]
+    }
+   }
+  },
+  {
+   "title": "4. 智力是领导者最重要的品质",
+   "sub": "2026 年 12 月 9 日（考生回忆）",
+   "charts": [],
+   "blocks": [
+    {
+     "h": "题目",
+     "lines": [
+      {
+       "en": "Intelligence is the most important quality of a good leader. To what extent do you agree or disagree?",
+       "q": 1
+      },
+      {
+       "zh": "题型：同意或不同意"
+      },
+      {
+       "zh": "立场：完全反对：聪明有用，但诚实可信和会沟通、会带团队更重要。"
+      }
+     ]
+    },
+    {
+     "h": "开头段（40 到 50 词）",
+     "lines": [
+      {
+       "en": "Some people believe that being intelligent is the most important quality for a leader."
+      },
+      {
+       "en": "I completely disagree with this view, because honesty and the ability to communicate with and support a team are more important for good leadership."
+      }
+     ]
+    },
+    {
+     "h": "主体段 1：诚实可信比聪明更重要（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Firstly, a leader must be honest, because people will only follow someone they trust.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：领导再聪明，如果不诚实、只为自己，员工就不会真心配合，甚至会离开。聪明的人如果不诚实，反而可能用聪明去骗人，伤害更大。"
+      },
+      {
+       "en": "For example, there have been many cases of clever company managers who hid problems or lied about profits. When the truth came out, workers lost their jobs and the company lost the trust of its customers.",
+       "tag": "例子"
+      },
+      {
+       "en": "Therefore, honesty matters more than intelligence for a leader.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "主体段 2：沟通和带团队的能力更重要（90 到 100 词）",
+     "lines": [
+      {
+       "en": "Secondly, a good leader needs to communicate well and help team members do their best.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：领导不用自己什么都会，而是要说清楚目标、听大家意见、分配好工作、鼓励大家。团队里本来就有比领导更聪明的专家。"
+      },
+      {
+       "en": "For instance, a football coach may not be the best player, but a good coach can explain the plan clearly, listen to the players and keep everyone motivated, so the whole team performs better. Similarly, a manager who listens to staff can find better ideas than one who makes every decision alone.",
+       "tag": "例子"
+      },
+      {
+       "en": "This shows that working well with people is more important than being the smartest person in the room.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "结尾段（30 到 40 词）",
+     "lines": [
+      {
+       "en": "In conclusion, I completely disagree that intelligence is the most important quality of a leader. Honesty and the ability to communicate with and support a team matter much more."
+      }
+     ]
+    },
+    {
+     "h": "常用搭配",
+     "lines": [
+      {
+       "v": "a good leader / leadership",
+       "zh": "好的领导者 / 领导能力"
+      },
+      {
+       "v": "earn people’s trust",
+       "zh": "赢得别人的信任"
+      },
+      {
+       "v": "communicate clearly",
+       "zh": "清楚地沟通"
+      },
+      {
+       "v": "listen to others’ opinions",
+       "zh": "听取别人的意见"
+      },
+      {
+       "v": "keep the team motivated",
+       "zh": "让团队保持积极"
+      },
+      {
+       "v": "make decisions",
+       "zh": "做决定"
+      }
+     ]
+    }
+   ],
+   "audio": {
+    "heart": {
+     "src": "audio/t2-1223-3-heart.mp3",
+     "t": [
+      0.0,
+      3.93,
+      6.6,
+      12.0,
+      20.83,
+      26.12,
+      33.14,
+      39.05,
+      42.81,
+      48.12,
+      59.54,
+      66.6,
+      72.51,
+      78.72,
+      83.87,
+      85.98,
+      87.67,
+      89.34,
+      91.3,
+      93.16
+     ]
+    }
+   }
+  },
+  {
+   "title": "5. 大学生学自己喜欢的，还是只学有用的专业",
+   "sub": "2026 年 12 月 12 日（考生回忆）",
+   "charts": [],
+   "blocks": [
+    {
+     "h": "题目",
+     "lines": [
+      {
+       "en": "Some people believe that university students should be allowed to study whatever they like, while others think they should only study subjects that will be useful in the future, such as science and technology. Discuss both views and give your own opinion.",
+       "q": 1
+      },
+      {
+       "zh": "题型：讨论双方观点并给出自己的看法"
+      },
+      {
+       "zh": "立场：学生应该可以选自己喜欢的专业；有兴趣才学得好，而且“有用”的东西会变。"
+      }
+     ]
+    },
+    {
+     "h": "开头段（40 到 50 词）",
+     "lines": [
+      {
+       "en": "Some people think university students should be free to choose any subject, while others believe they should only study useful subjects such as science and technology."
+      },
+      {
+       "en": "In my opinion, students should be allowed to study what they are interested in, although useful subjects also have clear benefits."
+      }
+     ]
+    },
+    {
+     "h": "主体段 1：只学有用专业的理由（90 到 100 词）",
+     "lines": [
+      {
+       "en": "On the one hand, people who support studying useful subjects believe that these subjects lead to better jobs and help the country develop.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：理工科毕业好找工作、工资高；国家发展科技、医疗也需要这些人才。学生和家长都不想读完大学找不到工作。"
+      },
+      {
+       "en": "For example, graduates in computer science and engineering often find jobs quickly, and many governments offer scholarships in these fields because they need more engineers and doctors.",
+       "tag": "例子"
+      },
+      {
+       "en": "From this point of view, it seems sensible for students to choose subjects with good job prospects.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "主体段 2：我同意学自己喜欢的（90 到 100 词）",
+     "lines": [
+      {
+       "en": "On the other hand, I believe that students should study what they like, because interest leads to better results.",
+       "tag": "主题句"
+      },
+      {
+       "zh": "展开思路：对专业没兴趣的学生容易没动力、成绩差，甚至中途转专业或退学；有兴趣的人更愿意努力，最后在这个领域做得好。而且社会也需要艺术、设计、教育等各种人才，有用的专业也会随时代改变。"
+      },
+      {
+       "en": "For instance, a student who loves design but is forced to study engineering may feel unhappy and perform poorly, while the same student could become a successful designer. Also, jobs such as app designers or social media managers did not exist twenty years ago.",
+       "tag": "例子"
+      },
+      {
+       "en": "Therefore, following their interests helps students do well and adapt to a changing job market.",
+       "tag": "小结句"
+      }
+     ]
+    },
+    {
+     "h": "结尾段（30 到 40 词）",
+     "lines": [
+      {
+       "en": "In conclusion, although science and technology offer good job prospects, I believe students should be free to choose their subjects, because interest makes them work harder and society needs many different skills."
+      }
+     ]
+    },
+    {
+     "h": "常用搭配",
+     "lines": [
+      {
+       "v": "choose a subject / major",
+       "zh": "选专业"
+      },
+      {
+       "v": "job prospects",
+       "zh": "就业前景"
+      },
+      {
+       "v": "be interested in",
+       "zh": "对……感兴趣"
+      },
+      {
+       "v": "lose motivation",
+       "zh": "失去动力"
+      },
+      {
+       "v": "a changing job market",
+       "zh": "不断变化的就业市场"
+      },
+      {
+       "v": "offer scholarships",
+       "zh": "提供奖学金"
+      }
+     ]
+    }
+   ],
+   "audio": {
+    "heart": {
+     "src": "audio/t2-1223-4-heart.mp3",
+     "t": [
+      0.0,
+      12.1,
+      15.11,
+      24.9,
+      32.88,
+      41.42,
+      53.17,
+      58.92,
+      65.64,
+      76.2,
+      82.79,
+      88.68,
+      101.78,
+      104.0,
+      105.63,
+      107.0,
+      108.68,
+      110.69
+     ]
+    }
+   }
+  }
+ ]
+}
